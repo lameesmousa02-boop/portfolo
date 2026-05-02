@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mohammed</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #3e2723, #d2b48c);
+    color: #fff;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  /* الصفحة الأولى */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 45px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    animation: fadeIn 2s ease;
+  }
+
+  .cake {
+    font-size: 90px;
+    margin: 20px;
+    animation: float 2s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    50% { transform: translateY(-15px); }
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1;}
+  }
+
+  /* زر */
+  #videoBtn {
+    display: none;
+    padding: 14px 30px;
+    background: #5d4037;
+    border: none;
+    border-radius: 25px;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  }
+
+  #videoBtn:hover {
+    transform: scale(1.1);
+    background: #3e2723;
+  }
+
+  /* كونفتي */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    top: -10px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+    }
+  }
+
+  /* القسم الثاني */
+  .section2 {
+    min-height: 100vh;
+    background: #fff;
+    color: #333;
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  iframe {
+    width: 80%;
+    height: 320px;
+    border-radius: 15px;
+    margin-top: 20px;
+  }
+
+  .card {
+    margin-top: 30px;
+    background: #f5f5f5;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease;
+  }
+
+  .message {
+    font-size: 20px;
+    line-height: 1.8;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>🎉 Happy Birthday Baby 🎉</h1>
+  <div class="cake">🎂🕯️🕯️🕯️</div>
+
+  <button id="videoBtn" onclick="goToVideo()">🎥 شاهد الفيديو</button>
+</div>
+
+<div class="section2" id="sec2">
+  <h2>🎬 لحظة خاصة</h2>
+  <!-- لازم يكون عنده id -->
+  <iframe id="ytvideo" src="https://www.youtube.com/embed/d7na29zqotQ"></iframe>
+
+  <div class="card">
+    <p class="message">
+      <br><br>حموديي كل عام و انت بألف خير يا رب و ان شاء الله العمر كله مليان خير و هنا و سعادة
+     ... و الله يبعتلك كل اشي بتتمناه ب أقرب وقت
+      الله خليلي اياك ولا يحرمنيي منك 💋❤
+    </p>
+  </div>
+</div>
+
+<script>
+  // زر بعد 5 ثواني
+  setTimeout(() => {
+    document.getElementById("videoBtn").style.display = "inline-block";
+  }, 5000);
+
+  function goToVideo() {
+    document.getElementById("ytvideo").src =
+      "https://www.youtube.com/embed/d7na29zqotQ?autoplay=1";
+    document.getElementById("sec2").scrollIntoView({ behavior: "smooth" });
+  }
+
+  // كونفتي
+  function createConfetti() {
+    for (let i = 0; i < 40; i++) {
+      let conf = document.createElement("div");
+      conf.className = "confetti";
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.background = `hsl(${Math.random()*360}, 70%, 60%)`; // ألوان عشوائية
+      conf.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(conf);
+    }
+  }
+
+  createConfetti();
+</script>
+
+</body>
+</html>
